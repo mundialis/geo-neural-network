@@ -46,11 +46,20 @@ def main(config):
     if not pathlib.Path(output_path).is_dir():
         pathlib.Path(output_path).mkdir(parents=True)
 
+    # optional class probabilities
+    kwargs = {}
+    output_path_prob = config["output_path_prob"]
+    if output_path_prob:
+        if not pathlib.Path(output_path_prob).is_dir():
+            pathlib.Path(output_path_prob).mkdir(parents=True)
+        kwargs["output_path_prob"] = output_path_prob
+
     smp_infer(
         data_dir=data_dir,
         input_model_path=model_path,
         num_classes=num_classes,
         output_path=output_path,
+        **kwargs,
     )
 
 
