@@ -1,3 +1,5 @@
+name: CodeQL Code Scan
+
 on:
   push:
     branches: [ "main" ]
