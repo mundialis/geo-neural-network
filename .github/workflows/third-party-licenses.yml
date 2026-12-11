@@ -12,3 +12,5 @@ jobs:
     uses: mundialis/github-workflows/.github/workflows/third-party-licenses.yml@main
     with:
       pyproject: pyproject.toml
+    permissions:
+      contents: write
