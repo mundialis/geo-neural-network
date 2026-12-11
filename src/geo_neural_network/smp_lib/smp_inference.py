@@ -252,6 +252,13 @@ def smp_infer(  # noqa: PLR0912
                 )
                 mask_probs_scaled = mask_probs_scaled_tmp.astype(object)
                 mask_probs_scaled[nan_mask] = 255
+                # until now mask_probs_scaled has only single dimension
+                # i.e. (1, H, W)
+                # add second dimension for background class
+                mask_probs_scaled = np.concatenate(
+                    (100 - mask_probs_scaled, mask_probs_scaled),
+                    axis=0,
+                )
 
             # -- discrete classes (one class value per pixel)
             mask_filter = (mask[0] > 0.5).cpu().numpy()
